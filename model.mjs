@@ -41,10 +41,10 @@ export function deleteTask(tasks, id) {
   return tasks.filter(task => task.id !== id);
 }
 
-export function makeTask(title, id) {
+export function makeTask(title, id, createdOn = null, dueOn = null) {
   const trimmed = title.trim();
   if (!trimmed || trimmed.length > MAX_TITLE) throw new Error('Enter a valid task name.');
-  return { id, title: trimmed, completedOn: null };
+  return { id, title: trimmed, completedOn: null, important: false, dueOn, createdOn };
 }
 
 export function encode(tasks) {
@@ -64,10 +64,43 @@ export function decode(json) {
   return backup.tasks.map(task => {
     if (!task || typeof task.id !== 'string' || !task.id.trim() || ids.has(task.id)
         || typeof task.title !== 'string'
-        || (task.completedOn !== null && !validDay(task.completedOn))) {
+        || (task.completedOn !== null && !validDay(task.completedOn))
+        || (task.important !== undefined && typeof task.important !== 'boolean')
+        || (task.dueOn != null && !validDay(task.dueOn))
+        || (task.createdOn != null && !validDay(task.createdOn))) {
       throw new Error('Invalid task in backup.');
     }
     ids.add(task.id);
-    return { ...makeTask(task.title, task.id), completedOn: task.completedOn };
+    return {
+      ...makeTask(task.title, task.id, task.createdOn ?? null, task.dueOn ?? null),
+      completedOn: task.completedOn,
+      important: task.important ?? false,
+    };
   });
+}
+
+
+export const SORTS = ['creation', 'importance', 'alphabetical', 'due'];
+
+function compareDates(a, b) {
+  if (a === b) return 0;
+  if (!a) return 1;
+  if (!b) return -1;
+  return a.localeCompare(b);
+}
+
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+
+export function sortTasks(tasks, sort) {
+  const comparisons = {
+    creation: (a, b) => (a.createdOn ?? '').localeCompare(b.createdOn ?? ''),
+    importance: (a, b) => Number(b.important) - Number(a.important),
+    alphabetical: (a, b) => collator.compare(a.title, b.title),
+    due: (a, b) => compareDates(a.dueOn, b.dueOn),
+  };
+  return [...tasks].sort(comparisons[sort]);
+}
+
+export function dueTasks(tasks, day) {
+  return tasks.filter(task => task.dueOn === day);
 }

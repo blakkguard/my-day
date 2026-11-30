@@ -76,3 +76,46 @@ dialog::backdrop { background: #0c170e99; }
 dialog label { display: block; margin: .75rem 0 .25rem; }
 dialog .actions { justify-content: flex-end; }
 .danger { color: var(--danger); margin-inline-end: auto; }
+
+.task-heading, .calendar-toolbar, .date-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.sort-control { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .875rem; }
+.sort-control select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .45rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.task .star { flex: none; padding: 0; width: 44px; color: var(--accent); font-size: 1.45rem; line-height: 1; }
+.task .star[aria-pressed="true"] { background: var(--soft); }
+.task-due { display: block; font-size: .875rem; }
+.calendar-toolbar button { min-width: 44px; font-size: 1.4rem; padding-block: 0; }
+.calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; margin-top: .65rem; gap: .15rem; }
+.calendar-days span { color: var(--muted); font-size: .875rem; }
+.calendar-days button { position: relative; padding: .2rem 0 .5rem; }
+.calendar-days button[aria-current="date"] { border-color: var(--accent); }
+.calendar-days button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.has-tasks::after {
+  content: "";
+  position: absolute;
+  bottom: .3rem;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#agenda-heading { margin: .85rem 0 .35rem; font-size: 1rem; }
+.agenda-item { padding: .65rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; overflow-wrap: anywhere; }
+@media (max-width: 350px) {
+  .task-heading { align-items: flex-start; flex-direction: column; }
+}

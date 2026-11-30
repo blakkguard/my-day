@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  dailyView, decode, deleteTask, editTask, encode, localDay, makeTask, millisecondsToMidnight,
+  dailyView, decode, deleteTask, dueTasks, editTask, encode, localDay, makeTask, millisecondsToMidnight, sortTasks,
 } from '../model.mjs';
 
 process.env.TZ = 'America/New_York';
@@ -60,4 +60,32 @@ test('backup round trips and rejects malformed, unsupported or inconsistent data
   assert.throws(() => decode(encode([task, task])));
   assert.throws(() => decode(encode([{ ...task, completedOn: '2026-02-29' }])));
   assert.throws(() => decode(encode([{ ...task, completedOn: undefined }])));
+});
+
+test('priority and due dates survive backup and rollover, and legacy backups still load', () => {
+  const legacy = decode('{"version":1,"tasks":[{"id":"old","title":"Old","completedOn":null}]}')[0];
+  assert.deepEqual(legacy, makeTask('Old', 'old'));
+  const flagged = { ...makeTask('Call', 'new', '2026-11-29', '2026-12-02'), important: true };
+  const restored = decode(encode([flagged, legacy]));
+  assert.deepEqual(restored, [flagged, legacy]);
+  assert.deepEqual(dailyView(restored, '2026-12-04').pending, restored);
+  assert.deepEqual(dueTasks(restored, '2026-12-02'), [flagged]);
+  assert.deepEqual(dueTasks(restored, '2026-12-04'), []);
+  assert.throws(() => decode(encode([{ ...flagged, dueOn: '2026-02-29' }])));
+  assert.throws(() => decode(encode([{ ...flagged, important: 'yes' }])));
+});
+
+test('sorts by importance, name, due date and creation date without changing task storage order', () => {
+  const tasks = [
+    makeTask('Zulu', 'z', '2026-11-30'),
+    { ...makeTask('Beta', 'b', '2026-12-01', '2026-12-02'), important: true },
+    makeTask('alpha', 'a', '2026-11-29', '2026-12-01'),
+    makeTask('Legacy', 'l'),
+  ];
+  const ids = sort => sortTasks(tasks, sort).map(task => task.id).join('');
+  assert.equal(ids('importance'), 'bzal');
+  assert.equal(ids('alphabetical'), 'ablz');
+  assert.equal(ids('due'), 'abzl');
+  assert.equal(ids('creation'), 'lazb');
+  assert.equal(tasks.map(task => task.id).join(''), 'zbal');
 });

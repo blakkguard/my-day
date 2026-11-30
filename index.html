@@ -29,7 +29,17 @@
     </section>
 
     <section class="tasks" aria-labelledby="tasks-title">
-      <h2 id="tasks-title">Today’s tasks</h2>
+      <div class="task-heading">
+        <h2 id="tasks-title">Today’s tasks</h2>
+        <label class="sort-control" for="sort">Sort
+          <select id="sort">
+            <option value="creation">Creation date</option>
+            <option value="importance">Importance</option>
+            <option value="alphabetical">Alphabetically</option>
+            <option value="due">Due date</option>
+          </select>
+        </label>
+      </div>
       <form id="add-form">
         <input id="new-title" aria-label="New task" placeholder="What needs doing?" maxlength="240" required enterkeyhint="done">
         <button class="primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
@@ -38,6 +48,18 @@
       <p id="empty" class="empty">Your list is empty. Add a task to get started.</p>
     </section>
 
+    <details class="disclosure" id="calendar-panel">
+      <summary>Calendar</summary>
+      <div class="calendar-toolbar">
+        <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+        <h2 id="calendar-month" aria-live="polite"></h2>
+        <button type="button" id="next-month" aria-label="Next month">›</button>
+      </div>
+      <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
+      <h3 id="agenda-heading"></h3>
+      <ul id="agenda" class="task-list"></ul>
+      <p id="agenda-empty">No tasks due on this date.</p>
+    </details>
     <details class="disclosure" id="history-panel">
       <summary>Completed history</summary>
       <div id="history"></div>
@@ -58,6 +80,11 @@
       <h2 id="edit-heading">Edit task</h2>
       <label for="edit-title">Task name</label>
       <input id="edit-title" maxlength="240" required autofocus>
+      <label for="edit-due">Due date</label>
+      <div class="date-field">
+        <input type="date" id="edit-due" min="0001-01-01" max="9999-12-31">
+        <button type="button" id="clear-due">Clear</button>
+      </div>
       <p id="edit-status" role="alert"></p>
       <div class="actions">
         <button type="button" id="delete" class="danger">Delete</button>
