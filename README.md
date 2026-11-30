@@ -43,7 +43,7 @@ The manifest, service worker, and app assets use relative paths so the app works
 
 ## Customize the appearance
 
-Open **Appearance** to pick an accent color or choose a background photo from your device. The app still follows your system’s light and dark mode. Use **Remove photo** to return to the plain background. The app saves the accent and a resized copy of the photo on the device. Task backups contain tasks and history.
+Open the **⋯** menu and choose **Appearance** to pick an accent color or choose a background photo from your device. The app still follows your system’s light and dark mode. Use **Remove photo** to return to the plain background. The app saves the accent and a resized copy of the photo on the device. Task backups contain tasks and history.
 
 ## Back up and restore
 

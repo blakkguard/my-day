@@ -147,8 +147,42 @@ dialog .actions { justify-content: flex-end; }
   :root[data-accent="gold"] { --accent: #f6d58e; --on-accent: #372707; --soft: #483b24; }
 }
 
-.title-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-#appearance-open { padding-inline: .7rem; }
+.masthead time { flex: 1; text-align: end; }
+.options { position: relative; }
+.options summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.55rem;
+  line-height: 1;
+  list-style: none;
+  text-shadow: none;
+}
+.options summary::-webkit-details-marker { display: none; }
+.with-wallpaper .options summary {
+  background: #18221acc;
+  border-color: #ffffff55;
+  color: #fff;
+}
+.with-wallpaper .options summary:focus-visible { outline-color: #fff; }
+.options-panel {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: calc(100% + .4rem);
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+  box-shadow: 0 .4rem 1.4rem #0002;
+}
+.options-panel button { width: 100%; text-align: start; border: 0; }
 .wallpaper {
   position: fixed;
   inset: 0;
@@ -161,7 +195,7 @@ dialog .actions { justify-content: flex-end; }
 }
 .with-wallpaper main { position: relative; }
 .with-wallpaper .masthead time, .with-wallpaper h1 { color: #fff; }
-.with-wallpaper .title-bar { margin-bottom: clamp(4rem, 22svh, 14rem); }
+.with-wallpaper .page-title { margin-bottom: clamp(4rem, 22svh, 14rem); }
 .with-wallpaper .masthead, .with-wallpaper h1 { text-shadow: 0 1px 5px #000; }
 .with-wallpaper .main-content {
   background: var(--bg);

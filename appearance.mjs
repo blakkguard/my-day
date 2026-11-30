@@ -1,5 +1,7 @@
 const root = document.documentElement;
 const picker = document.getElementById('appearance');
+const options = document.getElementById('options');
+const optionsToggle = document.getElementById('options-toggle');
 const wallpaper = document.getElementById('wallpaper');
 const choose = document.getElementById('photo-choose');
 const remove = document.getElementById('photo-remove');
@@ -53,7 +55,21 @@ try {
   status.textContent = 'Could not load your saved appearance.';
 }
 
-document.getElementById('appearance-open').addEventListener('click', () => picker.showModal());
+document.getElementById('appearance-open').addEventListener('click', () => {
+  options.open = false;
+  picker.showModal();
+});
+picker.addEventListener('close', () => optionsToggle.focus());
+
+document.addEventListener('click', event => {
+  if (options.open && !options.contains(event.target)) options.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && options.open) {
+    options.open = false;
+    optionsToggle.focus();
+  }
+});
 
 picker.addEventListener('change', event => {
   if (!accents.includes(event.target)) return;

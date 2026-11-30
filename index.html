@@ -19,11 +19,14 @@
     <header class="masthead">
       <img src="./icons/icon-192.png" width="44" height="44" alt="">
       <time id="today"></time>
+      <details class="options" id="options">
+        <summary id="options-toggle" aria-label="More options"><span aria-hidden="true">⋯</span></summary>
+        <div class="options-panel">
+          <button type="button" id="appearance-open">Appearance</button>
+        </div>
+      </details>
     </header>
-    <div class="title-bar">
-      <h1>My Day</h1>
-      <button type="button" id="appearance-open">Appearance</button>
-    </div>
+    <h1 class="page-title">My Day</h1>
     <div class="main-content">
       <section class="tasks" aria-labelledby="tasks-title">
         <div class="task-heading">
