@@ -14,66 +14,72 @@
   <title>My Day</title>
 </head>
 <body>
+  <img id="wallpaper" class="wallpaper" alt="" hidden>
   <main>
     <header class="masthead">
       <img src="./icons/icon-192.png" width="44" height="44" alt="">
       <time id="today"></time>
     </header>
-    <h1>My Day</h1>
-    <section class="progress-card" aria-labelledby="progress-title">
-      <div class="progress-heading">
-        <div><h2 id="progress-title">Daily progress</h2><p id="count">0 of 0 tasks completed</p></div>
-        <span id="percentage" aria-hidden="true">0%</span>
-      </div>
-      <progress id="progress" aria-labelledby="progress-title" value="0" max="1"></progress>
-    </section>
+    <div class="title-bar">
+      <h1>My Day</h1>
+      <button type="button" id="appearance-open">Appearance</button>
+    </div>
+    <div class="main-content">
+      <section class="progress-card" aria-labelledby="progress-title">
+        <div class="progress-heading">
+          <div><h2 id="progress-title">Daily progress</h2><p id="count">0 of 0 tasks completed</p></div>
+          <span id="percentage" aria-hidden="true">0%</span>
+        </div>
+        <progress id="progress" aria-labelledby="progress-title" value="0" max="1"></progress>
+      </section>
 
-    <section class="tasks" aria-labelledby="tasks-title">
-      <div class="task-heading">
-        <h2 id="tasks-title">Today’s tasks</h2>
-        <label class="sort-control" for="sort">Sort
-          <select id="sort">
-            <option value="creation">Creation date</option>
-            <option value="importance">Importance</option>
-            <option value="alphabetical">Alphabetically</option>
-            <option value="due">Due date</option>
-          </select>
-        </label>
-      </div>
-      <form id="add-form">
-        <input id="new-title" aria-label="New task" placeholder="What needs doing?" maxlength="240" required enterkeyhint="done">
-        <button class="primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
-      </form>
-      <ul id="tasks-list" class="task-list"></ul>
-      <p id="empty" class="empty">Your list is empty. Add a task to get started.</p>
-    </section>
+      <section class="tasks" aria-labelledby="tasks-title">
+        <div class="task-heading">
+          <h2 id="tasks-title">Today’s tasks</h2>
+          <label class="sort-control" for="sort">Sort
+            <select id="sort">
+              <option value="creation">Creation date</option>
+              <option value="importance">Importance</option>
+              <option value="alphabetical">Alphabetically</option>
+              <option value="due">Due date</option>
+            </select>
+          </label>
+        </div>
+        <form id="add-form">
+          <input id="new-title" aria-label="New task" placeholder="What needs doing?" maxlength="240" required enterkeyhint="done">
+          <button class="primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+        <ul id="tasks-list" class="task-list"></ul>
+        <p id="empty" class="empty">Your list is empty. Add a task to get started.</p>
+      </section>
 
-    <details class="disclosure" id="calendar-panel">
-      <summary>Calendar</summary>
-      <div class="calendar-toolbar">
-        <button type="button" id="previous-month" aria-label="Previous month">‹</button>
-        <h2 id="calendar-month" aria-live="polite"></h2>
-        <button type="button" id="next-month" aria-label="Next month">›</button>
-      </div>
-      <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
-      <h3 id="agenda-heading"></h3>
-      <ul id="agenda" class="task-list"></ul>
-      <p id="agenda-empty">No tasks due on this date.</p>
-    </details>
-    <details class="disclosure" id="history-panel">
-      <summary>Completed history</summary>
-      <div id="history"></div>
-    </details>
-    <details class="disclosure">
-      <summary>Backup &amp; restore</summary>
-      <p>Save a copy of your tasks or replace them with a backup.</p>
-      <div class="actions">
-        <button type="button" id="export">Export JSON</button>
-        <button type="button" id="import">Restore JSON</button>
-        <input type="file" id="backup-file" accept=".json,application/json" hidden>
-      </div>
-    </details>
-    <p id="status" role="status"></p>
+      <details class="disclosure" id="calendar-panel">
+        <summary>Calendar</summary>
+        <div class="calendar-toolbar">
+          <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+          <h2 id="calendar-month" aria-live="polite"></h2>
+          <button type="button" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
+        <h3 id="agenda-heading"></h3>
+        <ul id="agenda" class="task-list"></ul>
+        <p id="agenda-empty">No tasks due on this date.</p>
+      </details>
+      <details class="disclosure" id="history-panel">
+        <summary>Completed history</summary>
+        <div id="history"></div>
+      </details>
+      <details class="disclosure">
+        <summary>Backup &amp; restore</summary>
+        <p>Save a copy of your tasks or replace them with a backup.</p>
+        <div class="actions">
+          <button type="button" id="export">Export JSON</button>
+          <button type="button" id="import">Restore JSON</button>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+        </div>
+      </details>
+      <p id="status" role="status"></p>
+    </div>
   </main>
   <dialog id="editor" aria-labelledby="edit-heading">
     <form id="edit-form">
@@ -93,6 +99,29 @@
       </div>
     </form>
   </dialog>
+  <dialog id="appearance" aria-labelledby="appearance-heading">
+    <h2 id="appearance-heading">Appearance</h2>
+    <fieldset class="themes">
+      <legend>Accent color</legend>
+      <label><input type="radio" name="accent" value="forest" checked><span class="swatch forest"></span>Forest</label>
+      <label><input type="radio" name="accent" value="blue"><span class="swatch blue"></span>Blue</label>
+      <label><input type="radio" name="accent" value="violet"><span class="swatch violet"></span>Violet</label>
+      <label><input type="radio" name="accent" value="rose"><span class="swatch rose"></span>Rose</label>
+      <label><input type="radio" name="accent" value="red"><span class="swatch red"></span>Red</label>
+      <label><input type="radio" name="accent" value="gold"><span class="swatch gold"></span>Gold</label>
+    </fieldset>
+    <h3>Background photo</h3>
+    <div class="actions photo-actions">
+      <button type="button" id="photo-choose">Choose photo</button>
+      <button type="button" id="photo-remove" hidden>Remove photo</button>
+      <input type="file" id="photo-file" accept="image/*" hidden>
+    </div>
+    <p id="appearance-status" role="status"></p>
+    <form method="dialog" class="actions">
+      <button class="primary" type="submit">Done</button>
+    </form>
+  </dialog>
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./appearance.mjs"></script>
 </body>
 </html>
