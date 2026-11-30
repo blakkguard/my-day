@@ -17,12 +17,15 @@
   <img id="wallpaper" class="wallpaper" alt="" hidden>
   <main>
     <header class="masthead">
-      <img src="./icons/icon-192.png" width="44" height="44" alt="">
+      <button type="button" id="calendar-open" aria-label="Open calendar" aria-haspopup="dialog">
+        <img src="./icons/icon-192.png" width="44" height="44" alt="">
+      </button>
       <time id="today"></time>
       <details class="options" id="options">
         <summary id="options-toggle" aria-label="More options"><span aria-hidden="true">⋯</span></summary>
         <div class="options-panel">
-          <button type="button" id="appearance-open">Appearance</button>
+          <button type="button" data-dialog="appearance" aria-haspopup="dialog">Appearance</button>
+          <button type="button" data-dialog="backup" aria-haspopup="dialog">Backup &amp; restore</button>
         </div>
       </details>
     </header>
@@ -51,37 +54,44 @@
         <p id="empty" class="empty">Your list is empty. Add a task to get started.</p>
       </section>
 
-      <details class="disclosure" id="calendar-panel">
-        <summary>Calendar</summary>
-        <div class="calendar-toolbar">
-          <button type="button" id="previous-month" aria-label="Previous month">‹</button>
-          <h2 id="calendar-month" aria-live="polite"></h2>
-          <button type="button" id="next-month" aria-label="Next month">›</button>
-        </div>
-        <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
-        <div class="agenda-toolbar">
-          <h3 id="agenda-heading"></h3>
-          <button type="button" id="calendar-add" class="primary" aria-label="Add task for selected date">+</button>
-        </div>
-        <ul id="agenda" class="task-list"></ul>
-        <p id="agenda-empty">No tasks due on this date.</p>
-      </details>
       <details class="disclosure" id="history-panel">
         <summary>Completed history</summary>
         <div id="history"></div>
       </details>
-      <details class="disclosure">
-        <summary>Backup &amp; restore</summary>
-        <p>Save a copy of your tasks or replace them with a backup.</p>
-        <div class="actions">
-          <button type="button" id="export">Export JSON</button>
-          <button type="button" id="import">Restore JSON</button>
-          <input type="file" id="backup-file" accept=".json,application/json" hidden>
-        </div>
-      </details>
       <p id="status" role="status"></p>
     </div>
   </main>
+  <dialog id="calendar-panel" aria-labelledby="calendar-heading">
+    <div class="dialog-heading">
+      <h2 id="calendar-heading">Calendar</h2>
+      <form method="dialog"><button type="submit">Done</button></form>
+    </div>
+    <div class="calendar-toolbar">
+      <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+      <h2 id="calendar-month" aria-live="polite"></h2>
+      <button type="button" id="next-month" aria-label="Next month">›</button>
+    </div>
+    <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
+    <div class="agenda-toolbar">
+      <h3 id="agenda-heading"></h3>
+      <button type="button" id="calendar-add" class="primary" aria-label="Add task for selected date">+</button>
+    </div>
+    <ul id="agenda" class="task-list"></ul>
+    <p id="agenda-empty">No tasks due on this date.</p>
+  </dialog>
+  <dialog id="backup" aria-labelledby="backup-heading">
+    <div class="dialog-heading">
+      <h2 id="backup-heading">Backup &amp; restore</h2>
+      <form method="dialog"><button type="submit">Done</button></form>
+    </div>
+    <p>Save a copy of your tasks or replace them with a backup.</p>
+    <div class="actions">
+      <button type="button" id="export">Export JSON</button>
+      <button type="button" id="import">Restore JSON</button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-status" role="status"></p>
+  </dialog>
   <dialog id="editor" aria-labelledby="edit-heading">
     <form id="edit-form">
       <h2 id="edit-heading">Edit task</h2>

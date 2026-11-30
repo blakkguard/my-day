@@ -12,6 +12,8 @@ const calendarAddDate = byId('calendar-add-date');
 const calendarAddStatus = byId('calendar-add-status');
 const editInput = byId('edit-title');
 const backupInput = byId('backup-file');
+const backupStatus = byId('backup-status');
+const calendarPanel = byId('calendar-panel');
 const dueInput = byId('edit-due');
 const sortInput = byId('sort');
 const sortKey = 'my-day:sort';
@@ -228,7 +230,7 @@ function render() {
     group.append(heading, list);
     archive.append(group);
   }
-  if (byId('calendar-panel').open) renderCalendar();
+  if (calendarPanel.open) renderCalendar();
 }
 
 function refreshDay() {
@@ -301,8 +303,9 @@ sortInput.addEventListener('change', () => {
   }
 });
 
-byId('calendar-panel').addEventListener('toggle', () => {
-  if (byId('calendar-panel').open) renderCalendar();
+byId('calendar-open').addEventListener('click', () => {
+  renderCalendar();
+  calendarPanel.showModal();
 });
 
 for (const [id, offset] of [['previous-month', -1], ['next-month', 1]]) {
@@ -324,22 +327,26 @@ byId('delete').addEventListener('click', () => {
 });
 
 byId('export').addEventListener('click', () => {
+  backupStatus.textContent = '';
   try {
     const blob = new Blob([encode(readTasks())], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = element('a');
     link.href = url;
     link.download = `my-day-${localDay()}.json`;
-    document.body.append(link);
+    byId('backup').append(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
   } catch {
-    message('Could not read the saved tasks for export.');
+    backupStatus.textContent = 'Could not read the saved tasks for export.';
   }
 });
 
-byId('import').addEventListener('click', () => backupInput.click());
+byId('import').addEventListener('click', () => {
+  backupStatus.textContent = '';
+  backupInput.click();
+});
 backupInput.addEventListener('change', async () => {
   const file = backupInput.files[0];
   backupInput.value = '';
@@ -348,7 +355,7 @@ backupInput.addEventListener('change', async () => {
   try {
     restored = decode(await file.text());
   } catch {
-    message('Could not read a valid My Day backup. Your tasks are unchanged.');
+    backupStatus.textContent = 'Could not read a valid My Day backup. Your tasks are unchanged.';
     return;
   }
   if (!confirm(`Replace all current tasks and history with ${restored.length} tasks from this backup?`)) return;
@@ -357,9 +364,9 @@ backupInput.addEventListener('change', async () => {
     tasks = restored;
     renderedDay = localDay();
     render();
-    message('Backup restored.');
+    backupStatus.textContent = 'Backup restored.';
   } catch {
-    message('Could not save the backup. Check your browser storage.');
+    backupStatus.textContent = 'Could not save the backup. Check your browser storage.';
   }
 });
 

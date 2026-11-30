@@ -55,11 +55,14 @@ try {
   status.textContent = 'Could not load your saved appearance.';
 }
 
-document.getElementById('appearance-open').addEventListener('click', () => {
-  options.open = false;
-  picker.showModal();
-});
-picker.addEventListener('close', () => optionsToggle.focus());
+for (const button of options.querySelectorAll('button[data-dialog]')) {
+  const dialog = document.getElementById(button.dataset.dialog);
+  button.addEventListener('click', () => {
+    options.open = false;
+    dialog.showModal();
+  });
+  dialog.addEventListener('close', () => optionsToggle.focus());
+}
 
 document.addEventListener('click', event => {
   if (options.open && !options.contains(event.target)) options.open = false;

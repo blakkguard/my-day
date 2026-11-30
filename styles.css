@@ -34,7 +34,9 @@ main {
 }
 .masthead, .actions { display: flex; align-items: center; gap: .75rem; }
 .masthead { justify-content: space-between; }
-.masthead img { border-radius: .85rem; }
+#calendar-open { flex: none; display: block; padding: 0; border: 0; background: transparent; border-radius: .85rem; }
+#calendar-open img { display: block; border-radius: inherit; }
+.with-wallpaper #calendar-open:focus-visible { outline-color: #fff; }
 time, p { color: var(--muted); }
 h1 { font-size: clamp(3rem, 10vw, 4.75rem); line-height: 1.05; letter-spacing: -.07em; margin: 1.75rem 0 1.4rem; }
 h2 { font-size: 1.125rem; margin: 0; letter-spacing: -.02em; }
@@ -182,7 +184,7 @@ dialog .actions { justify-content: flex-end; }
   background: var(--surface);
   box-shadow: 0 .4rem 1.4rem #0002;
 }
-.options-panel button { width: 100%; text-align: start; border: 0; }
+.options-panel button { width: 100%; text-align: start; border: 0; white-space: nowrap; }
 .wallpaper {
   position: fixed;
   inset: 0;
@@ -245,3 +247,8 @@ dialog .actions { justify-content: flex-end; }
 .swatch.gold { background: #a77419; }
 #appearance h3 { font-size: 1rem; margin: 0; }
 #appearance .photo-actions { justify-content: flex-start; }
+
+
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+#calendar-panel { width: min(30rem, calc(100% - 1rem)); padding: clamp(.65rem, 3vw, 1.25rem); }
+#calendar-panel .calendar-toolbar { margin-top: .75rem; }
