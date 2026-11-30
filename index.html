@@ -25,17 +25,12 @@
       <button type="button" id="appearance-open">Appearance</button>
     </div>
     <div class="main-content">
-      <section class="progress-card" aria-labelledby="progress-title">
-        <div class="progress-heading">
-          <div><h2 id="progress-title">Daily progress</h2><p id="count">0 of 0 tasks completed</p></div>
-          <span id="percentage" aria-hidden="true">0%</span>
-        </div>
-        <progress id="progress" aria-labelledby="progress-title" value="0" max="1"></progress>
-      </section>
-
       <section class="tasks" aria-labelledby="tasks-title">
         <div class="task-heading">
-          <h2 id="tasks-title">Today’s tasks</h2>
+          <div class="task-title">
+            <h2 id="tasks-title">Today’s tasks</h2>
+            <span id="percentage" role="progressbar" aria-label="Daily completion" aria-valuenow="0">0%</span>
+          </div>
           <label class="sort-control" for="sort">Sort
             <select id="sort">
               <option value="creation">Creation date</option>

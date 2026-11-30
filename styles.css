@@ -8,7 +8,6 @@
   --accent: #24563c;
   --on-accent: #fff;
   --soft: #e4eddf;
-  --track: #c5d7c2;
   --danger: #a5282d;
   font: 100%/1.5 system-ui, -apple-system, sans-serif;
 }
@@ -22,7 +21,6 @@
     --accent: #bce4c2;
     --on-accent: #162b1c;
     --soft: #293e31;
-    --track: #425a49;
     --danger: #ffadad;
   }
 }
@@ -34,20 +32,23 @@ main {
   padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
     max(2rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
 }
-.masthead, .progress-heading, .actions { display: flex; align-items: center; gap: .75rem; }
+.masthead, .actions { display: flex; align-items: center; gap: .75rem; }
 .masthead { justify-content: space-between; }
 .masthead img { border-radius: .85rem; }
 time, p { color: var(--muted); }
 h1 { font-size: clamp(3rem, 10vw, 4.75rem); line-height: 1.05; letter-spacing: -.07em; margin: 1.75rem 0 1.4rem; }
 h2 { font-size: 1.125rem; margin: 0; letter-spacing: -.02em; }
 p { margin: .25rem 0 0; }
-.progress-card { background: var(--soft); border-radius: 1.25rem; padding: 1.25rem; }
-.progress-heading { justify-content: space-between; }
-#percentage { color: var(--accent); font-size: clamp(1.65rem, 7vw, 2.25rem); font-weight: 750; letter-spacing: -.06em; }
-progress { display: block; width: 100%; height: .6rem; margin-top: 1rem; appearance: none; border: 0; border-radius: 1rem; background: var(--track); }
-progress::-webkit-progress-bar { background: var(--track); border-radius: 1rem; }
-progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
-progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
+.task-title { display: flex; align-items: center; gap: .55rem; }
+#percentage {
+  padding: .15rem .5rem;
+  border-radius: 1rem;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
 .tasks { margin: 2rem 0; }
 #add-form { display: flex; gap: .5rem; margin: .75rem 0; }
 button, input { font: inherit; }
@@ -132,18 +133,18 @@ dialog .actions { justify-content: flex-end; }
   .task-heading { align-items: flex-start; flex-direction: column; }
 }
 
-:root[data-accent="blue"] { --accent: #1e5195; --soft: #e2ecfa; --track: #bfd2ed; }
-:root[data-accent="violet"] { --accent: #664090; --soft: #efe6f8; --track: #d8c6e9; }
-:root[data-accent="rose"] { --accent: #933b68; --soft: #f7e5ee; --track: #eac3d8; }
-:root[data-accent="red"] { --accent: #a43b36; --soft: #fae7e2; --track: #ecc5bd; }
-:root[data-accent="gold"] { --accent: #79520f; --soft: #f5ebd3; --track: #e6d4a5; }
+:root[data-accent="blue"] { --accent: #1e5195; --soft: #e2ecfa; }
+:root[data-accent="violet"] { --accent: #664090; --soft: #efe6f8; }
+:root[data-accent="rose"] { --accent: #933b68; --soft: #f7e5ee; }
+:root[data-accent="red"] { --accent: #a43b36; --soft: #fae7e2; }
+:root[data-accent="gold"] { --accent: #79520f; --soft: #f5ebd3; }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-accent="blue"] { --accent: #adcfff; --on-accent: #102640; --soft: #263a53; --track: #405775; }
-  :root[data-accent="violet"] { --accent: #ddc0f9; --on-accent: #2d1b40; --soft: #3c2e4b; --track: #59436c; }
-  :root[data-accent="rose"] { --accent: #f8bad9; --on-accent: #411b30; --soft: #482c3a; --track: #684459; }
-  :root[data-accent="red"] { --accent: #ffbeb0; --on-accent: #421c17; --soft: #4b2e29; --track: #6a4540; }
-  :root[data-accent="gold"] { --accent: #f6d58e; --on-accent: #372707; --soft: #483b24; --track: #655432; }
+  :root[data-accent="blue"] { --accent: #adcfff; --on-accent: #102640; --soft: #263a53; }
+  :root[data-accent="violet"] { --accent: #ddc0f9; --on-accent: #2d1b40; --soft: #3c2e4b; }
+  :root[data-accent="rose"] { --accent: #f8bad9; --on-accent: #411b30; --soft: #482c3a; }
+  :root[data-accent="red"] { --accent: #ffbeb0; --on-accent: #421c17; --soft: #4b2e29; }
+  :root[data-accent="gold"] { --accent: #f6d58e; --on-accent: #372707; --soft: #483b24; }
 }
 
 .title-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }

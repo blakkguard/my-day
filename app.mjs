@@ -185,11 +185,10 @@ function render() {
   date.textContent = formatDay(renderedDay);
   const { pending, completed, total, history } = dailyView(tasks, renderedDay);
   const done = completed.length;
-  byId('count').textContent = `${done} of ${total} ${total === 1 ? 'task' : 'tasks'} completed`;
-  byId('percentage').textContent = `${total ? Math.round(done / total * 100) : 0}%`;
-  const progress = byId('progress');
-  progress.max = total || 1;
-  progress.value = done;
+  const percent = total ? Math.round(done / total * 100) : 0;
+  const progress = byId('percentage');
+  progress.textContent = percent + '%';
+  progress.setAttribute('aria-valuenow', String(percent));
   const sort = sortInput.value;
   byId('tasks-list').replaceChildren(...[
     ...sortTasks(pending, sort), ...sortTasks(completed, sort),
