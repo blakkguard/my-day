@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="An offline daily checklist with automatic task carryover.">
+  <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171c19" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>My Day</title>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <img src="./icons/icon-192.png" width="44" height="44" alt="">
+      <time id="today"></time>
+    </header>
+    <h1>My Day</h1>
+    <section class="progress-card" aria-labelledby="progress-title">
+      <div class="progress-heading">
+        <div><h2 id="progress-title">Daily progress</h2><p id="count">0 of 0 tasks completed</p></div>
+        <span id="percentage" aria-hidden="true">0%</span>
+      </div>
+      <progress id="progress" aria-labelledby="progress-title" value="0" max="1"></progress>
+    </section>
+
+    <section class="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Today’s tasks</h2>
+      <form id="add-form">
+        <input id="new-title" aria-label="New task" placeholder="What needs doing?" maxlength="240" required enterkeyhint="done">
+        <button class="primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+      <ul id="tasks-list" class="task-list"></ul>
+      <p id="empty" class="empty">Your list is empty. Add a task to get started.</p>
+    </section>
+
+    <details class="disclosure" id="history-panel">
+      <summary>Completed history</summary>
+      <div id="history"></div>
+    </details>
+    <details class="disclosure">
+      <summary>Backup &amp; restore</summary>
+      <p>Save a copy of your tasks or replace them with a backup.</p>
+      <div class="actions">
+        <button type="button" id="export">Export JSON</button>
+        <button type="button" id="import">Restore JSON</button>
+        <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      </div>
+    </details>
+    <p id="status" role="status"></p>
+  </main>
+  <dialog id="editor" aria-labelledby="edit-heading">
+    <form id="edit-form">
+      <h2 id="edit-heading">Edit task</h2>
+      <label for="edit-title">Task name</label>
+      <input id="edit-title" maxlength="240" required autofocus>
+      <p id="edit-status" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="delete" class="danger">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

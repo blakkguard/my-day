@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f0;
+  --surface: #fff;
+  --ink: #202821;
+  --muted: #526257;
+  --line: #d6ded3;
+  --accent: #24563c;
+  --on-accent: #fff;
+  --soft: #e4eddf;
+  --track: #c5d7c2;
+  --danger: #a5282d;
+  font: 100%/1.5 system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171c19;
+    --surface: #212923;
+    --ink: #f1f5ee;
+    --muted: #aebdb1;
+    --line: #3b4a3e;
+    --accent: #bce4c2;
+    --on-accent: #162b1c;
+    --soft: #293e31;
+    --track: #425a49;
+    --danger: #ffadad;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+.masthead, .progress-heading, .actions { display: flex; align-items: center; gap: .75rem; }
+.masthead { justify-content: space-between; }
+.masthead img { border-radius: .85rem; }
+time, p { color: var(--muted); }
+h1 { font-size: clamp(3rem, 10vw, 4.75rem); line-height: 1.05; letter-spacing: -.07em; margin: 1.75rem 0 1.4rem; }
+h2 { font-size: 1.125rem; margin: 0; letter-spacing: -.02em; }
+p { margin: .25rem 0 0; }
+.progress-card { background: var(--soft); border-radius: 1.25rem; padding: 1.25rem; }
+.progress-heading { justify-content: space-between; }
+#percentage { color: var(--accent); font-size: clamp(1.65rem, 7vw, 2.25rem); font-weight: 750; letter-spacing: -.06em; }
+progress { display: block; width: 100%; height: .6rem; margin-top: 1rem; appearance: none; border: 0; border-radius: 1rem; background: var(--track); }
+progress::-webkit-progress-bar { background: var(--track); border-radius: 1rem; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
+.tasks { margin: 2rem 0; }
+#add-form { display: flex; gap: .5rem; margin: .75rem 0; }
+button, input { font: inherit; }
+button, input:not([type="checkbox"]) { min-height: 44px; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--ink); padding: .55rem .85rem; }
+button { cursor: pointer; font-weight: 650; }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); white-space: nowrap; }
+input:not([type="checkbox"]) { min-width: 0; width: 100%; }
+input::placeholder { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.task { display: flex; align-items: center; gap: .25rem; padding: .25rem .4rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
+.task label { display: flex; align-items: center; flex: 1; min-width: 0; min-height: 44px; gap: .75rem; padding: .45rem; cursor: pointer; }
+.task input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--accent); }
+.task span, .archived li { overflow-wrap: anywhere; }
+.task button { border-color: transparent; color: var(--muted); }
+.done { text-decoration: line-through; color: var(--muted); }
+.empty { border: 1px dashed var(--line); border-radius: .85rem; text-align: center; padding: 1.35rem .75rem; }
+.disclosure { border-top: 1px solid var(--line); }
+summary { min-height: 48px; padding: .8rem .15rem; cursor: pointer; font-weight: 650; }
+.disclosure[open] { padding-bottom: 1rem; }
+.actions { flex-wrap: wrap; margin-top: .75rem; }
+.archived h3 { font-size: .95rem; margin-bottom: .35rem; }
+.archived ul { padding-inline-start: 1.25rem; margin: 0; }
+dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; width: min(26rem, calc(100% - 2rem)); }
+dialog::backdrop { background: #0c170e99; }
+dialog label { display: block; margin: .75rem 0 .25rem; }
+dialog .actions { justify-content: flex-end; }
+.danger { color: var(--danger); margin-inline-end: auto; }
