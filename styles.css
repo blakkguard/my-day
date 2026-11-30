@@ -193,15 +193,22 @@ dialog .actions { justify-content: flex-end; }
   filter: brightness(.53);
   pointer-events: none;
 }
-.with-wallpaper main { position: relative; }
+.with-wallpaper main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
 .with-wallpaper .masthead time, .with-wallpaper h1 { color: #fff; }
-.with-wallpaper .page-title { margin-bottom: clamp(4rem, 22svh, 14rem); }
 .with-wallpaper .masthead, .with-wallpaper h1 { text-shadow: 0 1px 5px #000; }
 .with-wallpaper .main-content {
+  margin-top: auto;
   background: var(--bg);
   border-radius: 1.25rem;
   padding: .85rem;
 }
+.with-wallpaper .main-content .tasks { margin: 0 0 1rem; }
 
 .themes {
   display: grid;
