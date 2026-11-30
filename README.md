@@ -2,7 +2,7 @@
 
 My Day is a free, offline-first daily checklist for iPhone and other modern browsers. It uses plain HTML, CSS and JavaScript, with no build step, backend, runtime dependencies, accounts or tracking.
 
-Add tasks and tap their checkboxes to complete or reopen them. Use **Edit** to rename or delete a task from the daily list. Daily progress counts today’s completions and outstanding tasks. **Completed history** groups finished tasks by their completion date.
+Add tasks and tap their checkboxes to complete or reopen them. Use **Edit** to rename or delete a task from the daily list. Daily progress counts today’s completions and outstanding tasks. **Completed history** groups finished tasks by their completion date. Tap **Restore** beside any completed task to return it to today’s list.
 
 Tap the star beside a task to mark it important. Use **Edit** to set or clear its due date. Open **Calendar** to browse months and select a day to see tasks due that day. The daily list can sort by importance, name, due date, or creation date. Tasks without a due date appear last in due-date order. The sort preference is saved on the device.
 

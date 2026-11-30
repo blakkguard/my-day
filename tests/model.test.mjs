@@ -89,3 +89,17 @@ test('sorts by importance, name, due date and creation date without changing tas
   assert.equal(ids('creation'), 'lazb');
   assert.equal(tasks.map(task => task.id).join(''), 'zbal');
 });
+
+test('restoring a past completion returns it to today and preserves its priority and due date', () => {
+  const task = {
+    ...makeTask('Call', 'a', '2026-11-28', '2026-12-02'),
+    completedOn: '2026-11-29',
+    important: true,
+  };
+  const day = '2026-12-01';
+  assert.deepEqual(dailyView([task], day).history, [['2026-11-29', [task]]]);
+  const restored = editTask([task], task.id, { completedOn: null });
+  assert.deepEqual(dailyView(restored, day), {
+    pending: [{ ...task, completedOn: null }], completed: [], total: 1, history: [],
+  });
+});

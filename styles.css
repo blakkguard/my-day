@@ -70,7 +70,17 @@ summary { min-height: 48px; padding: .8rem .15rem; cursor: pointer; font-weight:
 .disclosure[open] { padding-bottom: 1rem; }
 .actions { flex-wrap: wrap; margin-top: .75rem; }
 .archived h3 { font-size: .95rem; margin-bottom: .35rem; }
-.archived ul { padding-inline-start: 1.25rem; margin: 0; }
+.archived ul { list-style: none; display: grid; gap: .45rem; padding: 0; margin: 0; }
+.history-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .25rem .4rem .25rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface);
+}
 dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; width: min(26rem, calc(100% - 2rem)); }
 dialog::backdrop { background: #0c170e99; }
 dialog label { display: block; margin: .75rem 0 .25rem; }

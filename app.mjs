@@ -52,6 +52,11 @@ function element(tag, text) {
   return node;
 }
 
+function setCompleted(id, completed) {
+  message('');
+  return save((current, day) => editTask(current, id, { completedOn: completed ? day : null }));
+}
+
 function row(task) {
   const item = element('li');
   item.className = 'task';
@@ -60,19 +65,20 @@ function row(task) {
   checkbox.type = 'checkbox';
   checkbox.checked = task.completedOn !== null;
   const title = element('span', task.title);
+  title.id = 'title-' + task.id;
+  checkbox.setAttribute('aria-labelledby', title.id);
   title.classList.toggle('done', checkbox.checked);
   checkbox.addEventListener('change', () => {
     const checked = checkbox.checked;
     const hadFocus = document.activeElement === checkbox;
-    message('');
-    if (save((current, day) => editTask(current, task.id, { completedOn: checked ? day : null }))) {
+    if (setCompleted(task.id, checked)) {
       if (hadFocus) document.getElementById(checkbox.id)?.focus({ preventScroll: true });
     } else {
       checkbox.checked = !checked;
     }
   });
   checkbox.id = 'check-' + task.id;
-  const description = element('div');
+  const description = element('span');
   description.append(title);
   if (task.dueOn) {
     const due = element('time', 'Due ' + formatDay(task.dueOn, 'medium'));
@@ -199,8 +205,21 @@ function render() {
     const heading = element('h3', formatDay(day));
     const list = element('ul');
     for (const entry of entries) {
-      const item = element('li', entry.title);
-      item.className = 'done';
+      const item = element('li');
+      item.className = 'history-task';
+      const title = element('span', entry.title);
+      title.className = 'done';
+      const restore = element('button', 'Restore');
+      restore.type = 'button';
+      restore.setAttribute('aria-label', 'Restore ' + entry.title);
+      restore.addEventListener('click', () => {
+        if (setCompleted(entry.id, false)) {
+          const checkbox = byId('check-' + entry.id);
+          checkbox?.focus();
+          message('Task restored to today’s list.');
+        }
+      });
+      item.append(title, restore);
       list.append(item);
     }
     group.append(heading, list);
