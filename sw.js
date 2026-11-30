@@ -1,6 +1,6 @@
 // Bump the version whenever an app shell file changes.
 const cachePrefix = 'my-day-shell:' + self.registration.scope + ':';
-const cacheName = cachePrefix + '5';
+const cacheName = cachePrefix + '6';
 const shell = [
   './index.html',
   './styles.css',

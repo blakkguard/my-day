@@ -6,6 +6,10 @@ import {
 const byId = id => document.getElementById(id);
 const addInput = byId('new-title');
 const editor = byId('editor');
+const calendarEditor = byId('calendar-editor');
+const calendarAddTitle = byId('calendar-add-title');
+const calendarAddDate = byId('calendar-add-date');
+const calendarAddStatus = byId('calendar-add-status');
 const editInput = byId('edit-title');
 const backupInput = byId('backup-file');
 const dueInput = byId('edit-due');
@@ -232,7 +236,7 @@ function refreshDay() {
   const now = new Date();
   const day = localDay(now);
   if (day !== renderedDay) {
-    if (selectedDay === renderedDay) {
+    if (selectedDay === renderedDay && !calendarEditor.open) {
       selectedDay = day;
       calendarMonth = monthStart(day);
     }
@@ -244,10 +248,33 @@ function refreshDay() {
   midnightTimer = setTimeout(refreshDay, Math.min(millisecondsToMidnight(now) + 25, 60_000));
 }
 
+function addTask(title, dueOn, errorTarget) {
+  return save((current, day) => [
+    ...current, makeTask(title, crypto.randomUUID(), day, dueOn),
+  ], errorTarget);
+}
+
+byId('calendar-add').addEventListener('click', () => {
+  calendarAddTitle.value = '';
+  calendarAddDate.dataset.day = selectedDay;
+  calendarAddDate.textContent = 'Due ' + formatDay(selectedDay);
+  calendarAddStatus.textContent = '';
+  calendarEditor.showModal();
+});
+
+byId('calendar-add-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (addTask(calendarAddTitle.value, calendarAddDate.dataset.day, calendarAddStatus)) {
+    calendarEditor.close();
+  }
+});
+
+byId('calendar-add-cancel').addEventListener('click', () => calendarEditor.close());
+
 byId('add-form').addEventListener('submit', event => {
   event.preventDefault();
   message('');
-  if (save((current, day) => [...current, makeTask(addInput.value, crypto.randomUUID(), day)])) {
+  if (addTask(addInput.value, null)) {
     addInput.value = '';
     addInput.focus();
   }

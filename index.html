@@ -61,7 +61,10 @@
           <button type="button" id="next-month" aria-label="Next month">›</button>
         </div>
         <div id="calendar-days" class="calendar-days" aria-label="Calendar days"></div>
-        <h3 id="agenda-heading"></h3>
+        <div class="agenda-toolbar">
+          <h3 id="agenda-heading"></h3>
+          <button type="button" id="calendar-add" class="primary" aria-label="Add task for selected date">+</button>
+        </div>
         <ul id="agenda" class="task-list"></ul>
         <p id="agenda-empty">No tasks due on this date.</p>
       </details>
@@ -96,6 +99,19 @@
         <button type="button" id="delete" class="danger">Delete</button>
         <button type="button" id="cancel">Cancel</button>
         <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="calendar-editor" aria-labelledby="calendar-add-heading" aria-describedby="calendar-add-date">
+    <form id="calendar-add-form">
+      <h2 id="calendar-add-heading">Add task</h2>
+      <p id="calendar-add-date"></p>
+      <label for="calendar-add-title">Task name</label>
+      <input id="calendar-add-title" maxlength="240" required autofocus enterkeyhint="done">
+      <p id="calendar-add-status" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="calendar-add-cancel">Cancel</button>
+        <button class="primary" type="submit">Add task</button>
       </div>
     </form>
   </dialog>
