@@ -1,3 +1,5 @@
+This app was created with Codex under the direction of Blakkguard.
+
 # My Day
 
 My Day is a free, offline-first daily checklist for iPhone and other modern browsers. It uses plain HTML, CSS and JavaScript, with no build step, backend, runtime dependencies, accounts or tracking.
@@ -8,7 +10,7 @@ Tap the star beside a task to mark it important. Use **Edit** to set or clear it
 
 Unfinished tasks appear on the current day whenever you open the app, including after several days away. The app uses the device’s local calendar and checks it at startup, when you return, and at midnight while the app is open. Completion dates stay as recorded, including when you travel or change time zones.
 
-## Develop on Linux
+## Develop locally
 
 From the project root, start Python’s static server.
 
